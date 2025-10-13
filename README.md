@@ -9,7 +9,7 @@ Płatności PayU w Laravel. Jak utworzyć link do płatności za zamówienie w p
 ## Autoryzacja
 
 Zawsze używaj **oAuth client_id** i **oAuth client_secret** do autoryzacj przez bearer token z openpayu wymagane 
-(bez tego można tworzyć zamówienia tylko z BasicAuth i json z posId inaczej wyskakują błędy autoryzacji)!
+(bez tego można tworzyć zamówienia tylko z BasicAuth i json z posId inaczej wyskakują błędy autoryzacji)! https://github.com/atomjoy/payu/blob/main/AUTH.md
 
 ## Instalacja pakietu Laravela
 
