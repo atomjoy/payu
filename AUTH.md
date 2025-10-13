@@ -1,6 +1,6 @@
 # Payu Autoryzacja
 
-Bez oAuth client_id i oAuth client_secret wpisanego nie zautoryzujesz przez **bearer token** z openpayu. 
+- Do autoryzacji z bearer token wymagany jest **oAuth client_id** i **oAuth client_secret** więcej poniżej. 
 
 ## Payu errors
 
