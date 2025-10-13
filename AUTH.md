@@ -16,7 +16,7 @@ OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba n
 
 ## Pobieranie linku do płatności
 
-Gdy nie ma podanago OAuth client_secret to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
+Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
 
 ```php
 
