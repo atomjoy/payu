@@ -12,6 +12,33 @@ invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego z
 OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba nie potrzebne (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
 
+## Autoryzacja
+
+Autoryzacja z bearer token działa tylko z oAuth client_id i oAuth client_secret z PosId można tworzyć tylko zamówienia z linkami do płatności.
+
+```php
+// Credentials
+$data = [
+    'grant_type' => 'client_credentials',
+    'client_id' => env('PAYU_CLIENT_ID', ''),
+    'client_secret' => env('PAYU_CLIENT_OAUTH_SECRET', ''),
+];
+
+// Get bearer token z oAuth clien_id i client_secret
+$res = Http::asForm()->withoutRedirecting()->connectTimeout(10)->timeout(60)
+    ->acceptJson()->post($this->authorizeUrl(), $data);
+
+dd($res->json());
+
+// Dla takiego zapisu
+// $res = Http::withHeaders([
+// 	'Content-Type' => 'application/x-www-form-urlencoded',
+// 	'Accept' => '*/*',
+// ])
+// Trzeba dodać
+// http_build_query($data, '', '&')
+```
+
 ## Pobieranie linku do płatności (działa bez podpisywania)
 
 Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
@@ -40,19 +67,22 @@ protected function ordersUrl()
 
 // Laravel
 public function pay($order) {
+
     $res = Http::withHeaders([
       'Content-Type' => 'application/json',
       'Accept' => 'application/json',
       'Authorization' =>  'Basic ' . base64_encode(env('PAYU_CLIENT_ID') . ':' . env('PAYU_CLIENT_SECRET'))
     ])->withOptions([
-      // To nie potrzebne w sumie
+      // To nie potrzebne i nie wiem czy działa
       // 'curl.options' => [
       // 	CURLOPT_ENCODING => 'gzip',
       // 	CURLOPT_FOLLOWLOCATION => false,
       // 	CURLOPT_HEADER => false,
       // 	CURLOPT_RETURNTRANSFER => true,
-      // 	CURLOPT_SSLVERSION => CURL_SSLVERSION_TLSv1_2,
-      // 	CURLOPT_HEADERFUNCTION => 'Payu::readHeader',
+      // 	CURLOPT_SSLVERSION => 6,
+      // 	CURLOPT_HEADERFUNCTION => function ($ch, $header) {
+      // 		return strlen($header);
+      // 	}
       // ]
     ])->withoutRedirecting()->connectTimeout(10)->timeout(60)->post($this->ordersUrl(), $order);
     
