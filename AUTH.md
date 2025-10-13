@@ -17,14 +17,23 @@ OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba n
 Autoryzacja z bearer token działa tylko z oAuth client_id i oAuth client_secret z PosId można tworzyć tylko zamówienia z linkami do płatności.
 
 ```php
-// Credentials
+// Tu wyskakują blędy autoryzacji gdy nie jest podany oAuth client_secret w openpayu.
+protected function authorizeUrl()
+{
+    if (env('PAYU_SANDBOX', true) == true) {        
+        return 'https://secure.snd.payu.com/pl/standard/user/oauth/authorize';
+    } else {        
+        return 'https://secure.payu.com/pl/standard/user/oauth/authorize';
+    }
+}
+
 $data = [
     'grant_type' => 'client_credentials',
     'client_id' => env('PAYU_CLIENT_ID', ''),
     'client_secret' => env('PAYU_CLIENT_OAUTH_SECRET', ''),
 ];
 
-// Get bearer token z oAuth clien_id i client_secret
+// Pobierz bearer token z oAuth clien_id i client_secret
 $res = Http::asForm()->withoutRedirecting()->connectTimeout(10)->timeout(60)
     ->acceptJson()->post($this->authorizeUrl(), $data);
 
@@ -44,17 +53,6 @@ dd($res->json());
 Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
 
 ```php
-
-// Tu wyskakują blędy autoryzacji gdy nie jest podany drugi client_secret w openpayu (prawdopodobnie).
-protected function authorizeUrl()
-{
-    if (env('PAYU_SANDBOX', true) == true) {        
-        return 'https://secure.snd.payu.com/pl/standard/user/oauth/authorize';
-    } else {        
-        return 'https://secure.payu.com/pl/standard/user/oauth/authorize';
-    }
-}
-
 // Tu działa bez drugiego secret_id z json i basic auth i nie trzeba podpisywać sygnatury
 protected function ordersUrl()
 {
