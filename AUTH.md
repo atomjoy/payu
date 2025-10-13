@@ -7,7 +7,8 @@ Bez oAuth client_id i oAuth client_secret wpisanego nie zautoryzujesz przez **be
 ```sh
 invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
 
-{"code":400,"response":"{"status":{"statusCode":"ERROR_SYNTAX","code":"103","codeLiteral":"ERROR_SYNTAX","statusDesc":"Bad syntax"}}"} - a to gdy nie ma json_encode($data) a ustawione jest http_build_query($data,'','&') przy tworzeniu zamówienia.
+{"code":400,"response":"{"status":{"statusCode":"ERROR_SYNTAX","code":"103","codeLiteral":"ERROR_SYNTAX","statusDesc":"Bad syntax"}}"}
+- a to gdy nie ma json_encode($data) a ustawione jest http_build_query($data,'','&') przy tworzeniu zamówienia.
 
 OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba nie potrzebne (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
