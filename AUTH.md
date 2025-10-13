@@ -1,6 +1,6 @@
 # Payu autoryzacja
 
-Straszne to lepiej użyć tego ich openpayu bo się zamęczyć można tymi dziwaćtwami z dokumentacji api 
+Straszne to lepiej użyć tego ich openpayu bo się zamęczyć można tymi dziwactwami z dokumentacji api 
 (i w sumie nie wiem czy to trzeba podpisywać czy już nie).
 
 ## Payu errors
