@@ -124,3 +124,30 @@ public static function curlOrders($url, $data = null)
     return array('code' => $httpStatus, 'response' => trim($response));
 }
 ```
+
+## Dane zamówienia
+
+```php
+$order['continueUrl'] = 'http://localhost/success'; // customer will be redirected to this page after successfull payment
+$order['notifyUrl'] = 'http://localhost/payu';
+$order['customerIp'] = '127.0.0.1';
+$order['merchantPosId'] = env('PAYU_CLIENT_ID');
+$order['description'] = 'New order';
+$order['currencyCode'] = 'PLN';
+$order['totalAmount'] = 3200;
+$order['extOrderId'] = uniqid(); // must be unique!
+
+$order['products'][0]['name'] = 'Product1';
+$order['products'][0]['unitPrice'] = 1000;
+$order['products'][0]['quantity'] = 1;
+
+$order['products'][1]['name'] = 'Product2';
+$order['products'][1]['unitPrice'] = 2200;
+$order['products'][1]['quantity'] = 1;
+
+//optional section buyer
+$order['buyer']['email'] = 'aha@example.com';
+$order['buyer']['phone'] = '100100100';
+$order['buyer']['firstName'] = 'Hal';
+$order['buyer']['lastName'] = 'Morek';
+```
