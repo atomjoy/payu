@@ -83,8 +83,11 @@ public function pay($order)
     // ])->withoutRedirecting()->connectTimeout(10)->timeout(60)->post($this->ordersUrl(), $order);
 }
 
-// Curl laravel
 /**
+ * Curl z openpayu z json dla tworzenia płatności.
+ * Dla autoryzacji trzeba usunąć cześć z json i odkomentować tą
+ * z application/x-www-form-urlencoded proxy nie jest potrzebne.
+ *
  * @param $requestType
  * @param $pathUrl
  * @param $data Array
