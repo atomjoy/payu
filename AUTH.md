@@ -1,15 +1,13 @@
 # Payu autoryzacja
 
-Bez oauth client_id wpisanego nie zautoryzujesz przez bearer token openpayu (client_secret już może nie być). Straszne to lepiej użyć tego ich openpayu bo się zamęczyć można tymi dziwactwami z dokumentacji api.
+Bez **oAuth** client_id o oauth client_secret wpisanego nie zautoryzujesz przez **bearer token** z openpayu. 
 
 ## Payu errors
 
 ```sh
-invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne
-nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
+invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
 
-{"code":400,"response":"{"status":{"statusCode":"ERROR_SYNTAX","code":"103","codeLiteral":"ERROR_SYNTAX","statusDesc":"Bad syntax"}}"}
-- a to gdy nie ma json_encode($data) a ustawione jest http_build_query($data,'','&')
+{"code":400,"response":"{"status":{"statusCode":"ERROR_SYNTAX","code":"103","codeLiteral":"ERROR_SYNTAX","statusDesc":"Bad syntax"}}"} - a to gdy nie ma json_encode($data) a ustawione jest http_build_query($data,'','&') przy tworzeniu zamówienia.
 
 OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba nie potrzebne (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
