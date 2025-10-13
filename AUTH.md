@@ -53,7 +53,7 @@ dd($res->json());
 Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
 
 ```php
-// Tu działa bez drugiego secret_id z json i basic auth i nie trzeba podpisywać sygnatury
+// Tu działa bez oAuth secret_id z json i basic auth i nie trzeba podpisywać sygnatury
 protected function ordersUrl()
 {
     if (env('PAYU_SANDBOX', true) == true) {
@@ -64,27 +64,20 @@ protected function ordersUrl()
 }
 
 // Laravel
-public function pay($order) {
+public function pay($order)
+{    
+    $res = Http::withBasicAuth(env('PAYU_CLIENT_ID'), env('PAYU_CLIENT_SECRET'))
+        ->withoutRedirecting()->connectTimeout(10)->timeout(60)
+        ->acceptJson()->post($this->ordersUrl(), $order);
 
-    $res = Http::withHeaders([
-      'Content-Type' => 'application/json',
-      'Accept' => 'application/json',
-      'Authorization' =>  'Basic ' . base64_encode(env('PAYU_CLIENT_ID') . ':' . env('PAYU_CLIENT_SECRET'))
-    ])->withOptions([
-      // To nie potrzebne i nie wiem czy działa
-      // 'curl.options' => [
-      // 	CURLOPT_ENCODING => 'gzip',
-      // 	CURLOPT_FOLLOWLOCATION => false,
-      // 	CURLOPT_HEADER => false,
-      // 	CURLOPT_RETURNTRANSFER => true,
-      // 	CURLOPT_SSLVERSION => 6,
-      // 	CURLOPT_HEADERFUNCTION => function ($ch, $header) {
-      // 		return strlen($header);
-      // 	}
-      // ]
-    ])->withoutRedirecting()->connectTimeout(10)->timeout(60)->post($this->ordersUrl(), $order);
-    
     return $res->json();
+
+    // A to dłuższy przyklad
+    // $res = Http::withHeaders([
+    // 	'Content-Type' => 'application/json',
+    // 	'Accept' => 'application/json',
+    // 	'Authorization' =>  'Basic ' . base64_encode(env('PAYU_CLIENT_ID') . ':' . env('PAYU_CLIENT_SECRET'))
+    // ])->withoutRedirecting()->connectTimeout(10)->timeout(60)->post($this->ordersUrl(), $order);
 }
 
 // Curl laravel
@@ -178,4 +171,23 @@ $order['buyer']['email'] = 'aha@example.com';
 $order['buyer']['phone'] = '100100100';
 $order['buyer']['firstName'] = 'Hal';
 $order['buyer']['lastName'] = 'Morek';
+```
+
+## Http client options
+
+To niepotrzebne i nie wiem czy działa.
+
+```php
+->withOptions([    
+    'curl.options' => [
+        CURLOPT_ENCODING => 'gzip',
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_HEADER => false,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_SSLVERSION => 6,
+        CURLOPT_HEADERFUNCTION => function ($ch, $header) {
+            return strlen($header);
+        }
+    ]
+])
 ```
