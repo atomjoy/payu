@@ -1,10 +1,16 @@
 # Payu Autoryzacja
 
-- Do autoryzacji z bearer token wymagany jest **oAuth client_id** i **oAuth client_secret** więcej poniżej. 
+- Do autoryzacji z bearer token wymagany jest **oAuth client_id** i **oAuth client_secret** więcej poniżej.
 
 ## Payu errors
 
+Po zmianie wersji PHP trzeba pobrać cacert.pem ze strony curla i dodać w php.ini dla curl.cainfo i openssl.cafile inaczej błędy weryfikacji ssl self-signed.
+
 ```sh
+Php:
+60: SSL certificate problem: self signed certificate in certificate chain
+
+Payu:
 invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne nie można pobrać tokena
 i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
 
