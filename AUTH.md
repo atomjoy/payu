@@ -1,10 +1,18 @@
 # Payu autoryzacja
 
+Straszne to lepiej użyć tego ich openpayu bo się zamęczyć można tymi dziwaćtwami z dokumentacji api 
+(i w sumie nie wiem czy to trzeba podpisywać czy już nie).
+
 ## Payu errors
 
 ```sh
-invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
-error 103 - Invalid signature (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
+invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne
+nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
+
+{"code":400,"response":"{"status":{"statusCode":"ERROR_SYNTAX","code":"103","codeLiteral":"ERROR_SYNTAX","statusDesc":"Bad syntax"}}"}
+- a to gdy nie ma json_encode($data) a ustawione jest http_build_query($data,'','&')
+
+OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba nie potrzebne (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
 
 ## Pobieranie linku do płatności
@@ -13,7 +21,7 @@ Gdy nie ma podanago OAuth client_secret to działa tylko **Basic Auth** w openpa
 
 ```php
 
-// Tu wyskakują blędy autoryzacji gdy nie jest podany drugi client_secret w openpayu.
+// Tu wyskakują blędy autoryzacji gdy nie jest podany drugi client_secret w openpayu (prawdopodobnie).
 protected function authorizeUrl()
 {
     if (env('PAYU_SANDBOX', true) == true) {        
@@ -23,6 +31,7 @@ protected function authorizeUrl()
     }
 }
 
+// Tu działa bez drugiego secret_id z json i basic auth i nie trzeba podpisywać sygnatury
 protected function ordersUrl()
 {
     if (env('PAYU_SANDBOX', true) == true) {
@@ -39,6 +48,7 @@ public function pay($order) {
       'Accept' => 'application/json',
       'Authorization' =>  'Basic ' . base64_encode(env('PAYU_CLIENT_ID') . ':' . env('PAYU_CLIENT_SECRET'))
     ])->withOptions([
+      // To nie potrzebne w sumie
       // 'curl.options' => [
       // 	CURLOPT_ENCODING => 'gzip',
       // 	CURLOPT_FOLLOWLOCATION => false,
