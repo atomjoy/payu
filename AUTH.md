@@ -1,6 +1,6 @@
 # Payu autoryzacja
 
-Bez **oAuth** client_id o oauth client_secret wpisanego nie zautoryzujesz przez **bearer token** z openpayu. 
+Bez oAuth client_id i oAuth client_secret wpisanego nie zautoryzujesz przez **bearer token** z openpayu. 
 
 ## Payu errors
 
@@ -12,7 +12,7 @@ invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego z
 OpenPayu-Signature (error 103) - Invalid signature do tworzenia orderów chyba nie potrzebne (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
 
-## Pobieranie linku do płatności
+## Pobieranie linku do płatności (działa bez podpisywania)
 
 Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
 
