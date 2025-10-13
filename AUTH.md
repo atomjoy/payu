@@ -51,7 +51,8 @@ dd($res->json());
 
 ## Pobieranie linku do płatności (działa bez podpisywania)
 
-Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu (dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
+Gdy nie ma podanago OAuth client_id to działa tylko **Basic Auth** w openpayu 
+(dlatego nie można pobrać bearer tokena ale można pobrać link do płatności) !!!
 
 ```php
 // Tu działa bez oAuth secret_id z json i basic auth i nie trzeba podpisywać sygnatury
@@ -66,7 +67,8 @@ protected function ordersUrl()
 
 // Laravel
 public function pay($order)
-{    
+{
+    //  Wystarczy PosId client_secret działa bez oAuth client_secret
     $res = Http::withBasicAuth(env('PAYU_CLIENT_ID'), env('PAYU_CLIENT_SECRET'))
         ->withoutRedirecting()->connectTimeout(10)->timeout(60)
         ->acceptJson()->post($this->ordersUrl(), $order);
