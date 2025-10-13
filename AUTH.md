@@ -18,8 +18,8 @@ potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Sign
 
 ## Autoryzacja
 
-Autoryzacja z bearer token działa tylko z **oAuth client_id** i **oAuth client_secret** 
-z **PosId client_secret** można tworzyć tylko zamówienia z linkami do płatności.
+Autoryzacja z **BearerToken** działa tylko z **oAuth client_id** i **oAuth client_secret**.  
+Z **PosId client_secret** można tworzyć tylko zamówienia z linkami do płatności z **BasicAuth**.
 
 ```php
 // Tu wyskakują blędy autoryzacji gdy nie jest podany oAuth client_secret w openpayu.
