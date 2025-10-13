@@ -4,7 +4,7 @@
 
 ```sh
 invalid_client - gdy brak podanego client_secret dla OAuth (ten drugi) dlatego zapewne nie można pobrać tokena i wyskakują błędy autoryzacji (a w dokumentacja coś innego nasmarowane).
-error 103 - Invalid signature (czasami potrzebne czasami nie).
+error 103 - Invalid signature (czasami potrzebna chyba dla www-x-url-encoded lub dla formularzy z hidden="OpenPayu-Signature").
 ```
 
 ## Pobieranie linku do płatności
