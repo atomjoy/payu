@@ -50,10 +50,12 @@ public function retrive($id) {
 
     // Send with bearer token
 	$res = Http::withToken($token)->get($this->urlRetrive($id));
-
 	// $res = Http::withToken($this->getToken())->get($this->urlOrders(), $order);
 
-    return $res->json();
+	// Success 200 or 302
+	if ($res->ok() || $res->found()) {
+    	return $res->json();
+	}
 }
 ```
 
