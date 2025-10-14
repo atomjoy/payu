@@ -30,6 +30,7 @@ public function authorize() {
     $res = Http::asForm()->withoutRedirecting()->connectTimeout(10)->timeout(60)
         ->acceptJson()->post($this->authorizeUrl(), $data);
 
+	// Cache bearer token here
 	if ($res->successful()) {
 	    // Json zawiera: access_token, expires_in, grant_type, token_type, refresh_token (nie zawsze jest lepiej pominąć)
 	    return $res->json('access_token');
@@ -241,6 +242,80 @@ To niepotrzebne i nie wiem czy działa.
         }
     ]
 ])
+```
+
+## Authorization with Cache
+
+```php
+protected ?PayuToken $payuToken = null;
+
+protected function getToken()
+{
+	if ($this->payuToken instanceof PayuToken) {
+		return $this->payuToken->access_token;
+	} else {
+		throw new Exception("Empty token", 422);
+	}
+}
+
+public function authCredentials($grant_type = 'client_credentials')
+{
+	return [
+		'grant_type' => $grant_type,
+		'client_id' => env('PAYU_OAUTH_CLIENT_ID', ''),
+		'client_secret' => env('PAYU_OAUTH_CLIENT_SECRET', ''),
+	];
+}
+
+public function cacheKeyName()
+{
+	return 'payu_token_' . md5(env('PAYU_OAUTH_CLIENT_ID', 'key'));
+}
+
+public function authorize()
+{
+	if (Cache::store('file')->has($this->cacheKeyName())) {
+		$this->payuToken = Cache::store('file')->get($this->cacheKeyName()) ?? null;
+
+		if (env('PAYU_SANDBOX', true) == true) {
+			Log::info('Cached token (sandbox)', [
+				'token' => $this->payuToken->access_token,
+				'expires_in' => $this->payuToken->expires_in
+			]);
+		}
+	} else {
+		// Authorization
+		$res = Http::asForm()->withoutRedirecting()->connectTimeout(10)->timeout(60)
+			->acceptJson()->post($this->urlAuthorize(), $this->authCredentials());
+
+		if ($res->successful()) {
+			// Check data
+			if (
+				!empty($res->json('expires_in')) &&
+				!empty($res->json('access_token')) &&
+				!empty($res->json('grant_type')) &&
+				!empty($res->json('token_type'))
+			) {
+				// Time offset -30min
+				$expires_in = now()->addSeconds($res->json('expires_in'))->subSeconds(1800);
+
+				$this->payuToken = new PayuToken(
+					$expires_in,
+					$res->json('access_token'),
+					$res->json('grant_type'),
+					$res->json('token_type'),
+					$res->json('refresh_token') ?? null,
+				);
+
+				Cache::store('file')->put($this->cacheKeyName(), $this->payuToken, $expires_in);
+			} else {
+				throw new Exception('Authorization invalid response', 422);
+			}
+		} else {
+			throw new Exception($res->json('error'), $res->status());
+		}
+	}
+}
 ```
 
 ## Payu errors
