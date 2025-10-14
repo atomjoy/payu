@@ -91,8 +91,11 @@ public function pay()
         ->withoutRedirecting()->connectTimeout(10)->timeout(60)
         ->acceptJson()->post($this->ordersUrl(), $order);
 
-    // Json zawiera: redirectUri, orderId, extorderId
-    return $res->json('redirectUri'); 
+	// Success 200 or 302
+	if ($res->ok() || $res->found()) {
+    	// Json zawiera: redirectUri, orderId, extorderId
+    	return $res->json('redirectUri'); 
+	}
 
     // Można i tak
     // $res = Http::withHeaders([
@@ -110,7 +113,10 @@ public function retrive($id)
             ->withoutRedirecting()->connectTimeout(10)->timeout(60)
             ->acceptJson()->get($this->urlRetrive($id));
 
-        return $res->json();
+		// Success 200 or 302
+		if ($res->ok() || $res->found()) {
+        	return $res->json();
+		}
     } catch (Throwable $e) {
         return response()->json([
             'error' => $e->getMessage()
