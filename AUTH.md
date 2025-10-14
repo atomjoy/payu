@@ -41,6 +41,18 @@ public function authorize() {
     // Trzeba dodać
     // http_build_query($data, '', '&')
 }
+
+public function retrive($id) {
+    // Get bearer token from cache or from payu
+    $token = $this->authorize();
+
+    // Send with bearer token
+	$res = Http::withToken($token)->get($this->urlRetrive($id));
+
+	// $res = Http::withToken($this->getToken())->get($this->urlOrders(), $order);
+
+    return $res->json();
+}
 ```
 
 ## BasicAuth
