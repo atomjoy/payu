@@ -30,8 +30,10 @@ public function authorize() {
     $res = Http::asForm()->withoutRedirecting()->connectTimeout(10)->timeout(60)
         ->acceptJson()->post($this->authorizeUrl(), $data);
 
-    // Json zawiera: access_token, expires_in, grant_type, token_type, refresh_token (nie zawsze jest lepiej pominąć)
-    return $res->json('access_token');
+	if ($res->successful()) {
+	    // Json zawiera: access_token, expires_in, grant_type, token_type, refresh_token (nie zawsze jest lepiej pominąć)
+	    return $res->json('access_token');
+	}
     
     // Dla takiego zapisu
     // $res = Http::withHeaders([
