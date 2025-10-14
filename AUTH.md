@@ -277,7 +277,7 @@ public function authorize()
 	if (Cache::store('file')->has($this->cacheKeyName())) {
 		$this->payuToken = Cache::store('file')->get($this->cacheKeyName()) ?? null;
 
-		if (env('PAYU_SANDBOX', true) == true) {
+		if (env('PAYU_SANDBOX', false) == true) {
 			Log::info('Cached token (sandbox)', [
 				'token' => $this->payuToken->access_token,
 				'expires_in' => $this->payuToken->expires_in
