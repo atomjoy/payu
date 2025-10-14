@@ -61,7 +61,7 @@ Pobieranie linku do płatności i informacji o płatności. W openpayu gdy nie m
 działa tylko **BasicAuth**, dlatego nie można pobrać bearer tokena ale można pobrać link do płatności (inna metoda uwierzytelniania)!
 
 ```php
-// Tu działa bez oAuth secret_id z json i basic auth i nie trzeba podpisywać sygnatury
+// Tu działa bez oAuth cient_id i secret_id z json i BasicAuth i nie trzeba podpisywać sygnatury
 protected function ordersUrl()
 {
     if (env('PAYU_SANDBOX', true) == true) {
@@ -69,6 +69,15 @@ protected function ordersUrl()
     } else {
         return 'https://secure.payu.com/api/v2_1/orders';
     }
+}
+
+protected function urlRetrive($id)
+{
+	if (env('PAYU_SANDBOX', true) == true) {
+		return 'https://secure.snd.payu.com/api/v2_1/orders/' . $id;
+	} else {
+		return 'https://secure.payu.com/api/v2_1/orders/' . $id;
+	}
 }
 
 // Link do płatności
